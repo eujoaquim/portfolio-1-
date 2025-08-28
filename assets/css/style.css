@@ -1,0 +1,417 @@
+/* ===============================
+   RESET BÁSICO
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #fff;
+}
+
+header {
+  background: #fff;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header .logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #006400;
+}
+
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  transition: transform 0.2s, color 0.3s;
+}
+
+nav a:hover {
+  color: #006400;
+  transform: scale(1.1);
+}
+
+
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: #f5f5f5;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #006400;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  color: #666;
+}
+
+/* ===============================
+   ABOUT
+================================ */
+.about {
+  background: #d9ead3;
+  padding: 60px 10%;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.about p {
+  width: 45%;
+  font-size: 1rem;
+  color: #444;
+}
+
+/* ===============================
+   Select cartões
+================================ */
+.cards {
+  padding: 60px 5%;
+  text-align: center;
+}
+
+.cards h2 {
+  margin-bottom: 40px;
+  font-size: 1.4rem;
+  color: #333;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.6s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  margin: 15px 0 5px;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+
+footer {
+  background: #d9ead3;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.social img {
+  width: 25px;
+  height: 25px;
+}
+
+.social a {
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.social a:hover {
+  color: #006400;
+}
+
+/* ===============================
+   RESPONSIVIDADE
+================================ */
+@media (max-width: 768px) {
+  .about {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about p {
+    width: 100%;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    margin-top: 10px;
+  }
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #004d26;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-title::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+nav a {
+  text-decoration: none;
+  margin: 0 1rem;
+  font-weight: 500;
+  color: #333;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+  transform: scale(1.2);
+  color: #007f4f;
+}
+
+/* ====== Página Sobre ====== */
+
+.sobre-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4rem 1rem;
+  background: url("../img/filosofo.png") no-repeat center center fixed;
+  background-size: cover;
+}
+
+.sobre-container {
+  max-width: 800px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.sobre-container h2 {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+  color: #4d1f1f;
+}
+
+.sobre-container p {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+/* Botão voltar */
+.voltar {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  text-decoration: none;
+  color: white;
+  background: rgba(0,0,0,0.5);
+  padding: 0.3rem 0.8rem;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  transition: background 0.3s ease;
+}
+
+.voltar:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+/* Página Repertório */
+.repertorio-page {
+  background-color: #e6e6e6;
+  font-family: Arial, sans-serif;
+}
+
+.repertorio-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.repertorio-text {
+  flex: 1;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  line-height: 1.6;
+}
+
+.repertorio-images {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 0.8;
+}
+
+.repertorio-images img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  object-fit: cover;
+}
+ /* ===== FORMAÇÃO ===== */
+
+.formacao {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.formacao .page-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #4b2c20; /* marrom escuro, igual aos títulos anteriores */
+  margin-bottom: 2rem;
+  letter-spacing: 4px;
+}
+
+.formacao .content-box {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+  text-align: left; /* para alinhar a lista à esquerda */
+}
+
+.formacao .content-box ul {
+  list-style: none; /* remove marcadores padrão */
+  padding: 0;
+  margin: 0;
+}
+
+.formacao .content-box li {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+.formacao .image-box {
+  text-align: center;
+}
+
+/* ===== CONTATO ===== */
+
+.contato {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.contato .page-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #4b2c20;
+  margin-bottom: 2rem;
+  letter-spacing: 4px;
+}
+
+.contato .content-box {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.contato .content-box p {
+  margin: 1rem 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+.contato .content-box a {
+  color: #4b2c20;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.contato .content-box a:hover {
+  text-decoration: underline;
+}
+
